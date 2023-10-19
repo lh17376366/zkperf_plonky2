@@ -9,9 +9,9 @@ use plonky2::{
   plonk::circuit_builder::CircuitBuilder,
 };
 
-use crate::gadgets::gadget::GadgetConfig;
+use crate::{gadgets::gadget::GadgetConfig, layers::layer::GadgetConsumer};
 
-use super::super::layers::layer::{Layer, LayerConfig};
+use super::super::super::layers::layer::{Layer, LayerConfig};
 
 #[derive(Clone, Debug)]
 pub struct AddCircuit {}
@@ -38,5 +38,11 @@ impl<F: RichField + Extendable<D>, const D: usize> Layer<F, D> for AddCircuit {
     }
 
     vec![Array::from_shape_vec(IxDyn(inp.shape()), outp).unwrap()]
+  }
+}
+
+impl GadgetConsumer for AddCircuit {
+  fn used_gadgets(&self, _layer_params: Vec<i64>) -> Vec<crate::gadgets::gadget::GadgetType> {
+    vec![]
   }
 }
